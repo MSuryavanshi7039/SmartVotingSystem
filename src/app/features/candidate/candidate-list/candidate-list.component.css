@@ -1,0 +1,32 @@
+.container {
+  max-width: 900px;
+}
+h2 {
+  font-weight: 600;
+  color: #2c3e50;
+}
+.card {
+  border: none;
+  border-radius: 12px;
+  transition: 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+img {
+  border-radius: 10px;
+  padding: 5px;
+  background: #f8f9fa;
+}
+button {
+  border-radius: 20px;
+  font-weight: 500;
+  padding: 6px 20px;
+}
+.text-muted {
+  font-size: 14px;
+}
+.alert {
+  border-radius: 10px;
+}

@@ -1,0 +1,15 @@
+.footer {
+  position: relative;
+  bottom: 0;
+  width: 100%;
+}
+.footer p {
+  font-weight: 500;
+  margin: 0;
+}
+.footer small {
+  color: #bbbbbb;
+}
+.footer {
+  border-top: 2px solid #00d1b2;
+}

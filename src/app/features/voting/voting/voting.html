@@ -1,0 +1,55 @@
+<div class="container mt-5">
+
+  <h2 class="text-center mb-4">Cast Your Vote</h2>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="text-center">
+    <p>Loading candidates...</p>
+  </div>
+
+  <!-- Message -->
+  <div *ngIf="message" class="alert alert-info text-center">
+    {{ message }}
+  </div>
+
+  <!-- Candidates -->
+  <div class="row">
+
+    <div class="col-md-4 mb-4"
+         *ngFor="let c of candidates">
+
+      <div class="card text-center p-3 shadow-sm">
+
+        <!-- Party Logo -->
+        <img [src]="c.partyLogo"
+             alt="logo"
+             width="80"
+             class="mx-auto mb-2">
+
+        <!-- Name -->
+        <h5>{{ c.name }}</h5>
+
+        <!-- Party -->
+        <p class="text-muted">{{ c.party }}</p>
+
+        <!-- Vote Count (optional) -->
+        <p *ngIf="c.voteCount !== undefined">
+          Votes: <strong>{{ c.voteCount }}</strong>
+        </p>
+
+        <!-- Vote Button -->
+        <button class="btn btn-success"
+                (click)="vote(c.id)"
+                [disabled]="hasVoted">
+
+          {{ hasVoted ? 'Already Voted' : 'Vote' }}
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

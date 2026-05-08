@@ -1,0 +1,65 @@
+<div class="container text-center mt-5">
+
+  <h2 class="mb-4">Face Recognition Voting System</h2>
+
+  <!-- Upload Image -->
+  <div class="card p-4 shadow-sm">
+
+    <h5>Select Face Image</h5>
+
+    <input type="file"
+           class="form-control mt-3"
+           accept="image/*"
+           (change)="onFileSelected($event)" />
+
+    <!-- Preview Image -->
+    @if (imageBase64) {
+      <div class="mt-4">
+        <h6>Preview:</h6>
+        <img [src]="imageBase64"
+             width="220"
+             class="rounded border shadow-sm" />
+      </div>
+    }
+
+    <!-- Buttons -->
+    <div class="mt-4">
+
+      <button class="btn btn-primary me-2"
+              (click)="verifyFace()"
+              [disabled]="loading || !imageBase64">
+
+        @if (!loading) {
+          <span>Verify Face</span>
+        }
+        @if (loading) {
+          <span>Verifying...</span>
+        }
+
+      </button>
+
+      <button class="btn btn-secondary"
+              (click)="reset()">
+        Reset
+      </button>
+
+    </div>
+
+    <!-- Message -->
+    <div class="mt-3">
+
+      @if (message && !loading) {
+        <p class="fw-bold"
+           [class.text-success]="message.includes('Successfully')"
+           [class.text-danger]="!message.includes('Successfully')">
+
+          {{ message }}
+
+        </p>
+      }
+
+    </div>
+
+  </div>
+
+</div>
